@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+    <h2>My Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <p>
+            <strong>Username:</strong> {{ request.user.username }}
+        </p>
+
+        <p>
+            <strong>Email:</strong> {{ request.user.email }}
+        </p>
+
+        <p>
+            Bio:
+            <textarea name="bio">{{ profile.bio }}</textarea>
+        </p>
+
+        <p>
+            Age:
+            <input type="number" name="age" value="{{ profile.age }}">
+        </p>
+
+        <p>
+            Pronounce:
+            <select name="pronounce">
+
+                <option value="">Select</option>
+
+                <option value="he/him"
+                {% if profile.pronounce == "he/him" %}
+                    selected
+                {% endif %}
+                >
+                    HE/HIM
+                </option>
+
+                <option value="she/her"
+                {% if profile.pronounce == "she/her" %}
+                    selected
+                {% endif %}
+                >
+                    SHE/HER
+                </option>
+
+            </select>
+        </p>
+
+        <p>
+            Single:
+            <input
+                type="checkbox"
+                name="single_status"
+                {% if profile.single_status %}
+                    checked
+                {% endif %}
+            >
+        </p>
+
+        <p>
+            Profile Picture:
+            <input type="file" name="profile_pic">
+        </p>
+
+        {% if profile.profile_pic %}
+            <img src="{{ profile.profile_pic.url }}" width="150">
+        {% endif %}
+
+        <br><br>
+
+        <button type="submit">Update Profile</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'home' %}">Home</a>
+
+    <br><br>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>
